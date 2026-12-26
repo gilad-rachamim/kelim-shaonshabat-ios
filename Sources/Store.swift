@@ -102,7 +102,7 @@ final class Store: NSObject, ObservableObject, UNUserNotificationCenterDelegate 
         pending = await center.pendingNotificationRequests().count
     }
 
-    static func content(sound: String, title: String) -> UNMutableNotificationContent {
+    nonisolated static func content(sound: String, title: String) -> UNMutableNotificationContent {
         let c = UNMutableNotificationContent()
         c.title = title.isEmpty ? "שבת שלום" : title
         c.body = "הצלצול נפסק לבד. אין צורך לגעת בטלפון."

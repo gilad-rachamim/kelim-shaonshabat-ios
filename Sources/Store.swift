@@ -38,6 +38,13 @@ final class Store: NSObject, ObservableObject, UNUserNotificationCenterDelegate 
         if let data = UserDefaults.standard.data(forKey: key), let saved = try? JSONDecoder().decode([Alarm].self, from: data) {
             alarms = saved
         }
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["UITEST_SEED"] != nil {
+            alarms = [Alarm(weekday: 6, hour: 23, minute: 15, label: "לפני השינה"),
+                      Alarm(weekday: 7, hour: 7, minute: 30, extra: 1, label: "שחרית"),
+                      Alarm(weekday: 7, hour: 16, minute: 30, sound: "birds", label: "לקום משנת צהריים")]
+        }
+        #endif
         center.delegate = self
     }
 

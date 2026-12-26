@@ -79,7 +79,7 @@ enum Planner {
     static func hebrewDate(_ date: Date, timeZone: TimeZone = .current) -> String {
         let f = DateFormatter()
         f.calendar = Calendar(identifier: .hebrew)
-        f.locale = Locale(identifier: "he_IL")
+        f.locale = Locale(identifier: "he_IL@numbers=hebr")
         f.timeZone = timeZone
         f.dateFormat = "d בMMMM"
         return f.string(from: date)

@@ -87,11 +87,13 @@ struct HomeView: View {
             Image(systemName: "checklist").font(.title2)
             VStack(alignment: .leading) {
                 Text("בדיקה לפני שבת").font(.headline)
-                Text("שקט, ריכוז, עוצמה וצלצול ניסיון").font(.subheadline).foregroundStyle(.secondary)
+                Text("שקט, ריכוז, עוצמה וצלצול ניסיון").font(.subheadline)
             }
             Spacer()
             Image(systemName: "chevron.forward").accessibilityHidden(true)
         }
+        .multilineTextAlignment(.leading)
+        .foregroundStyle(Color.primary)
         .padding()
         .background(Color.card, in: RoundedRectangle(cornerRadius: 18))
     }

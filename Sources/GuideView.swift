@@ -43,6 +43,7 @@ struct GuideView: View {
                     default: LimitsText().font(.body)
                     }
                     if page == 2 { Text("לפני שבת ראשונה עשו צלצול ניסיון במסך ״בדיקה לפני שבת״. בשאלה הלכתית שואלים את הרב.").font(.footnote) }
+                    Text("מיזם הכלים של גילעד רחמים · בחינם, בלי פרסומות").font(.footnote)
                 }
                 .multilineTextAlignment(page == 2 ? .leading : .center)
                 .frame(maxWidth: .infinity)
@@ -52,7 +53,6 @@ struct GuideView: View {
                 if page == 2 { dismiss() } else { page += 1 }
             }
             .accessibilityIdentifier("next")
-            Text("מיזם הכלים של גילעד רחמים · בחינם, בלי פרסומות").font(.footnote).foregroundStyle(.secondary)
         }
         .padding()
         .background(Color.dawn.ignoresSafeArea())

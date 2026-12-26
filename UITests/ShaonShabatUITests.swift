@@ -35,7 +35,11 @@ final class ShaonShabatUITests: XCTestCase {
     private func tap(_ id: String) {
         let button = app.buttons[id].firstMatch
         _ = button.waitForExistence(timeout: 15)
-        for _ in 0..<6 where !(button.exists && button.isHittable) { app.swipeUp() }
+        // גוררים מהשוליים: גרירה באמצע המסך מסובבת את גלגל השעה במקום לגלול
+        for _ in 0..<8 where !(button.exists && button.isHittable) {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.8))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.25)))
+        }
         XCTAssertTrue(button.exists, "missing button \(id)")
         button.tap()
     }
@@ -80,6 +84,16 @@ final class ShaonShabatUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "נפסק לבד בעוד")).firstMatch.waitForExistence(timeout: 5))
         shot("4-listen")
         tap("listen")
+    }
+
+    /// צילום לדף החנות: כמה צלצולים בציר השבת
+    func testStoreShot() {
+        app.launchEnvironment = ["UITEST_RESET": "1", "UITEST_FAKEAUTH": "1", "UITEST_SEED": "1"]
+        app.launchArguments = ["-seenGuide", "YES"]
+        app.launch()
+        XCTAssertTrue(app.buttons["row-23:15"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["row-16:30"].waitForExistence(timeout: 5))
+        shot("7-store-home")
     }
 
     /// בלי זיוף: ההרשאה האמיתית של iOS, רישום אמיתי במערכת ההתראות והתראת ניסיון

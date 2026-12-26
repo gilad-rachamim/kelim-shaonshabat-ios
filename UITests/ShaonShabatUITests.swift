@@ -36,7 +36,10 @@ final class ShaonShabatUITests: XCTestCase {
         let button = app.buttons[id].firstMatch
         _ = button.waitForExistence(timeout: 15)
         // גוררים מהשוליים: גרירה באמצע המסך מסובבת את גלגל השעה במקום לגלול
-        for _ in 0..<8 where !(button.exists && button.isHittable) {
+        // שורה שמאחורי כפתור ההוספה נחשבת "לחיצה" אבל הלחיצה נופלת על הכפתור
+        let add = app.buttons["add"].firstMatch
+        func covered() -> Bool { id.hasPrefix("row-") && add.exists && add.frame.intersects(button.frame) }
+        for _ in 0..<8 where !(button.exists && button.isHittable && !covered()) {
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.8))
                 .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.25)))
         }
